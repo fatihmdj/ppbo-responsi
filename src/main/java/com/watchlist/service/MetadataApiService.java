@@ -47,9 +47,7 @@ public class MetadataApiService {
         return lastError;
     }
 
-    // ==========================================
-    // Anime: Jikan API
-    // ==========================================
+    // Jikan API
 
     public List<WatchItem> searchAnime(String query) {
         lastError = null;
@@ -157,9 +155,7 @@ public class MetadataApiService {
         return items;
     }
 
-    // ==========================================
-    // Anime: AniList GraphQL API
-    // ==========================================
+    // AniList GraphQL API
 
     public List<WatchItem> searchAnimeAniList(String query) {
         lastError = null;
@@ -273,9 +269,7 @@ public class MetadataApiService {
         return items;
     }
 
-    // ==========================================
-    // Anime Combined: AniList (Primary) -> Jikan (Fallback)
-    // ==========================================
+    // AniList
 
     public List<WatchItem> searchAnimeWithFallback(String query) {
         lastError = null;
@@ -292,7 +286,7 @@ public class MetadataApiService {
 
         String aniListError = lastError;
 
-        // 2. Fallback ke Jikan API jika AniList gagal/kosong
+        // 2. Fallback Jikan API
         List<WatchItem> jikanResults = searchAnime(query);
         if (jikanResults != null && !jikanResults.isEmpty()) {
             lastError = null;
@@ -313,9 +307,7 @@ public class MetadataApiService {
         return List.of();
     }
 
-    // ==========================================
-    // Movie & Series: OMDb API (2-Step Search)
-    // ==========================================
+    // OMDb API
 
     public List<WatchItem> searchMovieOrSeries(String query) {
         return searchMovieOrSeries(query, (MediaType) null);
@@ -522,10 +514,8 @@ public class MetadataApiService {
         return minutes;
     }
 
-    // ==========================================
-    // Utility Methods
-    // ==========================================
 
+    // utility
     public int parseDurationMinutes(String durationStr) {
         if (durationStr == null || durationStr.isBlank()) {
             return 24;
